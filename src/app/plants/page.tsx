@@ -27,8 +27,8 @@ export default function PlantsPage() {
             Every plant we&apos;re growing this year.
           </h1>
           <p className="mt-6 max-w-xl font-serif text-lg leading-relaxed text-stone">
-            Browse by habitat below. Each drawing shows the plant in its mature
-            form — tap through for photographs, growing notes, and pricing.
+            Browse by habitat below, then tap through for more photographs,
+            growing notes, and pricing.
           </p>
 
           {/* jump links */}
@@ -47,7 +47,7 @@ export default function PlantsPage() {
       </section>
 
       {/* Groups */}
-      {groupOrder.map((g) => {
+      {groupOrder.map((g, groupIndex) => {
         const meta = groupMeta[g];
         const list = getPlantsByGroup(g);
         if (list.length === 0) return null;
@@ -63,8 +63,12 @@ export default function PlantsPage() {
                 </p>
               </div>
               <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {list.map((p) => (
-                  <PlantCard key={p.slug} plant={p} />
+                {list.map((p, i) => (
+                  <PlantCard
+                    key={p.slug}
+                    plant={p}
+                    eager={groupIndex === 0 && i < 3}
+                  />
                 ))}
               </div>
             </Container>

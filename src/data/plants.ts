@@ -9,7 +9,8 @@
 //  To REMOVE a plant: delete its block.
 //  To HIDE a plant:   set `available: false` (kept in code, off the site).
 //  Photos live in:    public/plants/<slug>/1.jpg, 2.jpg, ...
-//                     set `photoCount` to how many you've added.
+//                     set `photoCount` to how many you've added. Alt text
+//                     and photographer credits: src/data/photos.ts
 // =====================================================================
 
 export type PlantGroup = "shade" | "wet";
@@ -98,7 +99,7 @@ export const plants: Plant[] = [
     potSize: "Quart",
     featured: true,
     highlights: ["Evergreen groundcover", "Spreads to fill", "Early-season nectar"],
-    photoCount: 0,
+    photoCount: 3,
   },
   {
     slug: "golden-alexanders",
@@ -119,7 +120,7 @@ export const plants: Plant[] = [
     springPrice: 13,
     potSize: "Quart",
     highlights: ["Swallowtail host", "Tidy foliage", "Reliable & long-lived"],
-    photoCount: 0,
+    photoCount: 3,
   },
   {
     slug: "indian-pink",
@@ -141,7 +142,7 @@ export const plants: Plant[] = [
     potSize: "Quart",
     featured: true,
     highlights: ["Hummingbird magnet", "Clump-forming", "Collector premium"],
-    photoCount: 0,
+    photoCount: 3,
   },
   {
     slug: "eastern-bluestar",
@@ -163,7 +164,7 @@ export const plants: Plant[] = [
     potSize: "Quart",
     featured: true,
     highlights: ["Golden fall color", "Long-lived", "Uncommon species"],
-    photoCount: 0,
+    photoCount: 3,
   },
   {
     slug: "mountain-mint",
@@ -183,7 +184,7 @@ export const plants: Plant[] = [
     price: 11,
     potSize: "Quart",
     highlights: ["Top pollinator plant", "Aromatic & deer-proof", "Spreads to naturalize"],
-    photoCount: 0,
+    photoCount: 3,
   },
 
   // -------------------------- RAIN GARDEN --------------------------
@@ -206,7 +207,7 @@ export const plants: Plant[] = [
     potSize: "Quart",
     featured: true,
     highlights: ["Hummingbird magnet", "Rain-garden star", "Long bloom"],
-    photoCount: 0,
+    photoCount: 3,
   },
   {
     slug: "swamp-milkweed",
@@ -226,7 +227,7 @@ export const plants: Plant[] = [
     price: 10,
     potSize: "Quart",
     highlights: ["Monarch host", "Fragrant", "Easy & long-lived"],
-    photoCount: 0,
+    photoCount: 3,
   },
   {
     slug: "sweet-joe-pye-weed",
@@ -246,7 +247,7 @@ export const plants: Plant[] = [
     price: 10,
     potSize: "Quart",
     highlights: ["Pollinator magnet", "Bold structure", "Vanilla-scented"],
-    photoCount: 0,
+    photoCount: 3,
   },
   {
     slug: "pink-turtlehead",
@@ -266,7 +267,7 @@ export const plants: Plant[] = [
     price: 12,
     potSize: "Quart",
     highlights: ["Late-season bloom", "Baltimore checkerspot host", "Uncommon in trade"],
-    photoCount: 0,
+    photoCount: 2,
   },
 ];
 

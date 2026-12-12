@@ -2,28 +2,35 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import { licenseUrls, type PlantPhoto } from "@/data/photos";
 import { PlantArt } from "./PlantArt";
 
-// Shows the plant's photos with the signature watercolor art as the first view.
+// Shows the plant's photos first, with the signature watercolor art as the last
+// view (or the only one, until photos are added).
 // Photos live at /public/plants/<slug>/1.jpg, 2.jpg, ... — set the plant's
-// `photoCount` in src/data/plants.ts to how many you've added.
+// `photoCount` in src/data/plants.ts to how many you've added. Alt text and
+// photographer credits come from src/data/photos.ts.
 export default function ProductGallery({
   slug,
   common,
   photoCount,
+  photos: details = [],
 }: {
   slug: string;
   common: string;
   photoCount: number;
+  photos?: PlantPhoto[];
 }) {
   const photos = Array.from(
     { length: photoCount },
     (_, i) => `/plants/${slug}/${i + 1}.jpg`,
   );
 
-  // View 0 is always the outline; views 1..n are photos.
+  // Views 0..n-1 are photos; view n is always the outline.
   const [active, setActive] = useState(0);
-  const showingOutline = active === 0;
+  const showingOutline = active === photos.length;
+  const detail = showingOutline ? undefined : details[active];
+  const credit = detail?.credit;
 
   return (
     <div>
@@ -39,30 +46,51 @@ export default function ProductGallery({
           </>
         ) : (
           <Image
-            src={photos[active - 1]}
-            alt={`${common} — photo ${active}`}
+            src={photos[active]}
+            alt={detail?.alt ?? `${common} — photo ${active + 1}`}
             fill
             sizes="(min-width: 768px) 40vw, 100vw"
+            loading="eager"
+            fetchPriority="high"
             className="object-cover"
+            style={{ objectPosition: detail?.position }}
           />
         )}
       </div>
 
+      {/* Photographer credit — required by the CC BY / BY-SA licenses */}
+      {credit && (
+        <p className="mt-2 font-serif text-xs text-stone">
+          Photo:{" "}
+          <a
+            href={credit.source}
+            target="_blank"
+            rel="noreferrer"
+            className="underline underline-offset-2 transition-colors hover:text-ink"
+          >
+            {credit.author}
+          </a>
+          ,{" "}
+          <a
+            href={licenseUrls[credit.license]}
+            target="_blank"
+            rel="noreferrer"
+            className="underline underline-offset-2 transition-colors hover:text-ink"
+          >
+            {credit.license}
+          </a>{" "}
+          (cropped)
+        </p>
+      )}
+
       {/* Thumbnails */}
       {photoCount > 0 && (
         <div className="mt-4 flex flex-wrap gap-3">
-          <Thumb
-            selected={showingOutline}
-            onClick={() => setActive(0)}
-            label="Illustration"
-          >
-            <PlantArt slug={slug} className="h-12 w-auto" />
-          </Thumb>
           {photos.map((src, i) => (
             <Thumb
               key={src}
-              selected={active === i + 1}
-              onClick={() => setActive(i + 1)}
+              selected={active === i}
+              onClick={() => setActive(i)}
               label={`Photo ${i + 1}`}
             >
               <Image
@@ -74,6 +102,13 @@ export default function ProductGallery({
               />
             </Thumb>
           ))}
+          <Thumb
+            selected={showingOutline}
+            onClick={() => setActive(photos.length)}
+            label="Illustration"
+          >
+            <PlantArt slug={slug} className="h-12 w-auto" />
+          </Thumb>
         </div>
       )}
     </div>

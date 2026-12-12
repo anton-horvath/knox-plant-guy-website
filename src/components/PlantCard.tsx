@@ -1,23 +1,48 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Plant } from "@/data/plants";
 import { groupMeta } from "@/data/plants";
+import { plantPhotos } from "@/data/photos";
 import { PlantArt } from "./PlantArt";
 
-export default function PlantCard({ plant }: { plant: Plant }) {
+// Shows the plant's first photo, or the watercolor art until it has one. The
+// photographer is credited under that photo on the page the card links to.
+export default function PlantCard({
+  plant,
+  eager = false,
+}: {
+  plant: Plant;
+  /** Load the photo right away — for cards near the top of a page. */
+  eager?: boolean;
+}) {
+  const photo = plantPhotos[plant.slug]?.[0];
+
   return (
     <Link
       href={`/plants/${plant.slug}`}
       className="group flex flex-col overflow-hidden rounded-sm border border-mist bg-linen/50 transition-all duration-300 hover:-translate-y-1 hover:border-tan hover:shadow-[0_18px_40px_-24px_rgba(28,27,24,0.45)]"
     >
-      {/* Outline panel */}
-      <div className="relative flex aspect-[4/5] items-center justify-center bg-paper/70 p-8">
-        <span className="eyebrow absolute left-4 top-4 text-[0.6rem]">
+      {/* Photo panel */}
+      <div className="relative flex aspect-[4/5] items-center justify-center overflow-hidden bg-paper/70 p-8">
+        {plant.photoCount > 0 ? (
+          <Image
+            src={`/plants/${plant.slug}/1.jpg`}
+            alt={photo?.alt ?? plant.common}
+            fill
+            sizes="(min-width: 1024px) 352px, (min-width: 640px) 50vw, 100vw"
+            loading={eager ? "eager" : "lazy"}
+            className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+            style={{ objectPosition: photo?.position }}
+          />
+        ) : (
+          <PlantArt
+            slug={plant.slug}
+            className="h-full w-auto transition-transform duration-500 group-hover:scale-[1.04]"
+          />
+        )}
+        <span className="absolute left-3 top-3 rounded-full bg-paper/90 px-3 py-1 font-serif text-[0.6rem] uppercase tracking-[0.2em] text-stone">
           {groupMeta[plant.group].short}
         </span>
-        <PlantArt
-          slug={plant.slug}
-          className="h-full w-auto transition-transform duration-500 group-hover:scale-[1.04]"
-        />
       </div>
 
       {/* Text */}

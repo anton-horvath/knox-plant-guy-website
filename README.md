@@ -84,7 +84,7 @@ and navigation all read from this one list automatically.
 3. Set that plant's `photoCount` in `src/data/plants.ts` to how many you added.
 
 The plant page then shows a photo gallery (with the watercolor illustration as
-the first thumbnail). Until you add photos, it shows the illustration with a
+the last thumbnail). Until you add photos, it shows the illustration with a
 "Photographs coming soon" note. See [`public/plants/README.md`](public/plants/README.md).
 
 ---

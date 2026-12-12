@@ -12,6 +12,7 @@ import {
   getPlantsByGroup,
   groupMeta,
 } from "@/data/plants";
+import { plantPhotos } from "@/data/photos";
 
 // Pre-render every plant page at build time.
 export function generateStaticParams() {
@@ -77,6 +78,7 @@ export default async function PlantPage({
             slug={plant.slug}
             common={plant.common}
             photoCount={plant.photoCount}
+            photos={plantPhotos[plant.slug]}
           />
 
           <div className="flex flex-col">
