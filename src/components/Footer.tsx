@@ -42,7 +42,7 @@ export default function Footer() {
                 {site.email}
               </a>
             </li>
-            <li className="flex gap-4 pt-1">
+            <li className="flex flex-wrap gap-x-4 gap-y-2 pt-1">
               <a
                 href={site.instagram}
                 className="text-stone transition-colors hover:text-ink"
@@ -58,6 +58,14 @@ export default function Footer() {
                 rel="noreferrer"
               >
                 Facebook
+              </a>
+              <a
+                href={site.youtube}
+                className="text-stone transition-colors hover:text-ink"
+                target="_blank"
+                rel="noreferrer"
+              >
+                YouTube
               </a>
             </li>
           </ul>

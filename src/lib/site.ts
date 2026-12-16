@@ -13,12 +13,13 @@ export const site = {
 
   // --- Contact + social (edit these) ---
   email: "hello@knoxplantguy.com",
-  instagram: "https://instagram.com/knoxplantguy",
-  facebook: "https://facebook.com/knoxplantguy",
+  instagram: "https://instagram.com/officialknoxplantguy",
+  facebook: "https://www.facebook.com/profile.php?id=61597570924968",
+  youtube: "https://www.youtube.com/channel/UC48NM96aYVVL01lDbifRwWQ",
 
   // Where you sell — shown on the home + about pages.
-  market: "Fall farmers market & local pickup",
-  seasonNote: "Fall sale window: mid-September through October.",
+  market: "Farmers market & local pickup",
+  seasonNote: "Find us March through November.",
 } as const;
 
 export type Site = typeof site;

@@ -130,12 +130,11 @@ export default function HomePage() {
           <div>
             <p className="eyebrow">When to find us</p>
             <h2 className="mt-4 font-display text-3xl font-light leading-snug text-ink sm:text-4xl">
-              Sold in the fall, in bloom by spring.
+              Sold Spring to Fall.
             </h2>
             <p className="mt-6 max-w-md font-serif text-lg leading-relaxed text-stone">
-              {site.seasonNote} Everything is started from seed or division right
-              here in Knoxville — no shipping, no big-box middlemen, just healthy
-              quart-sized natives ready for your garden.
+              {site.seasonNote} Everything is started from seed right
+              here in Knoxville. Enjoy healthy, quart-sized natives ready for your garden.
             </p>
             <div className="mt-8">
               <a
